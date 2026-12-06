@@ -161,6 +161,19 @@ const components = [
     ],
   },
   {
+    title: "من الكرسي (ريلز)",
+    icon: "sicon-image",
+    name: "groom-reels",
+    props: { "min-height": "560px" },
+    fields: reelsFields({ kicker: ["بالفيديو", "On video"], title: ["دقائق على كرسي الحلاق", "Minutes in the barber's chair"], text: ["", ""],
+      items: [
+        ["https://videos.pexels.com/video-files/3998446/3998446-sd_506_960_25fps.mp4", "https://images.pexels.com/videos/3998446/pexels-photo-3998446.jpeg?auto=compress&cs=tinysrgb&w=600", ["التحديد", "Lining up"], ["بالموس", "With the razor"], ["اللحية", "Beards"], "#beards"],
+        ["https://videos.pexels.com/video-files/3998507/3998507-sd_506_960_25fps.mp4", "https://images.pexels.com/videos/3998507/pexels-photo-3998507.jpeg?auto=compress&cs=tinysrgb&w=600", ["التقصير", "Trimming"], ["بالمقص", "With scissors"], ["المتجر", "Shop"], "#shop"],
+        ["https://videos.pexels.com/video-files/3998512/3998512-sd_506_960_25fps.mp4", "https://images.pexels.com/videos/3998512/pexels-photo-3998512.jpeg?auto=compress&cs=tinysrgb&w=600", ["التمشيط", "Combing"], ["الخطوة الأخيرة", "The last step"], ["الروتين", "Routine"], "#routine"],
+        ["https://videos.pexels.com/video-files/3998514/3998514-sd_506_960_25fps.mp4", "https://images.pexels.com/videos/3998514/pexels-photo-3998514.jpeg?auto=compress&cs=tinysrgb&w=600", ["التدريج", "The fade"], ["على الجوانب", "On the sides"], ["", ""], ""],
+      ] }),
+  },
+  {
     title: "أسئلة العناية",
     icon: "sicon-help",
     name: "groom-faq",
@@ -228,6 +241,13 @@ const components = [
     }),
   },
   {
+    title: "الملصق العتيق (نافذة الخصم)",
+    icon: "sicon-star",
+    name: "groom-offer",
+    props: { "min-height": "320px" },
+    fields: offerFields({ kicker: ["~ عرض الصالون ~", "~ The shop's offer ~"], title: ["خصم على أول طقم", "Off your first kit"], text: ["استخدم الكود ونرسل معك مشط خشب هدية.", "Use the code and get a free wooden comb."], percent: ["١٥٪", "15%"], code: "BARBER15", note: ["على الطلبات فوق ١٢٠ ر.س.", "On orders over SAR 120."], button: ["تسوّق الطقم", "Shop the kit"], image: IMG.chair }),
+  },
+  {
     title: "فوتر المربعات",
     icon: "sicon-store",
     name: "check-footer",
@@ -244,26 +264,6 @@ const components = [
       waMessage: ["مرحباً، عندي سؤال عن منتج", "Hello, I have a question about a product"],
       waBg: "#b22222", waInk: "#ffffff", topBg: "#141414", topInk: "#e7c766",
     }),
-  },
-  {
-    title: "من الكرسي (ريلز)",
-    icon: "sicon-image",
-    name: "groom-reels",
-    props: { "min-height": "560px" },
-    fields: reelsFields({ kicker: ["بالفيديو", "On video"], title: ["دقائق على كرسي الحلاق", "Minutes in the barber's chair"], text: ["", ""],
-      items: [
-        ["https://videos.pexels.com/video-files/3998446/3998446-sd_506_960_25fps.mp4", "https://images.pexels.com/videos/3998446/pexels-photo-3998446.jpeg?auto=compress&cs=tinysrgb&w=600", ["التحديد", "Lining up"], ["بالموس", "With the razor"], ["اللحية", "Beards"], "#beards"],
-        ["https://videos.pexels.com/video-files/3998507/3998507-sd_506_960_25fps.mp4", "https://images.pexels.com/videos/3998507/pexels-photo-3998507.jpeg?auto=compress&cs=tinysrgb&w=600", ["التقصير", "Trimming"], ["بالمقص", "With scissors"], ["المتجر", "Shop"], "#shop"],
-        ["https://videos.pexels.com/video-files/3998512/3998512-sd_506_960_25fps.mp4", "https://images.pexels.com/videos/3998512/pexels-photo-3998512.jpeg?auto=compress&cs=tinysrgb&w=600", ["التمشيط", "Combing"], ["الخطوة الأخيرة", "The last step"], ["الروتين", "Routine"], "#routine"],
-        ["https://videos.pexels.com/video-files/3998514/3998514-sd_506_960_25fps.mp4", "https://images.pexels.com/videos/3998514/pexels-photo-3998514.jpeg?auto=compress&cs=tinysrgb&w=600", ["التدريج", "The fade"], ["على الجوانب", "On the sides"], ["", ""], ""],
-      ] }),
-  },
-  {
-    title: "الملصق العتيق (نافذة الخصم)",
-    icon: "sicon-star",
-    name: "groom-offer",
-    props: { "min-height": "320px" },
-    fields: offerFields({ kicker: ["~ عرض الصالون ~", "~ The shop's offer ~"], title: ["خصم على أول طقم", "Off your first kit"], text: ["استخدم الكود ونرسل معك مشط خشب هدية.", "Use the code and get a free wooden comb."], percent: ["١٥٪", "15%"], code: "BARBER15", note: ["على الطلبات فوق ١٢٠ ر.س.", "On orders over SAR 120."], button: ["تسوّق الطقم", "Shop the kit"], image: IMG.chair }),
   },
 ];
 
