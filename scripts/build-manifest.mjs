@@ -275,7 +275,7 @@ const templates = [
 
 writeBundle({
   slug: "tw-grooming-landing",
-  name: { ar: "مجموعة العناية بالرجل", en: "Men's grooming" },
+  name: { ar: "مجموعة العناية بالرجل", en: "Saji Men's grooming" },
   description: {
     ar: "صفحتا هبوط لمتاجر العناية بالرجل. موس تعرض اللحية حسب شكل الوجه وروتين الصباح والمساء واشتراك الشفرات وقبل وبعد ورف المنتجات، وصالون تختصر الطريق إلى المنتجات والاشتراك والآراء.",
     en: "Two landing pages for men's grooming stores. Mous shows beard styles by face shape, a morning and evening routine, a blade subscription, before and after, and the product shelf. Salon goes straight to products, the subscription and reviews.",
