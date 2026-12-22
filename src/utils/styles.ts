@@ -84,9 +84,6 @@ export const baseCss = `
 html[data-lp-editing="0"] .gr-empty, html[data-lp-editing="0"] .gr-hint { display: none !important; }
 .gr-host { display: block; width: 100%; min-width: 0; container-type: inline-size; }
 body:has(.gr-host) { background: #f3efe8; }
-html.gr-mode-light { ${LIGHT} }
-html.gr-mode-dark { ${DARK} }
-html.gr-mode-dark body:has(.gr-host) { background: #101010; }
 .component-card:has(> .gr-host:not(:empty)) { min-height: 0; }
 .gr-root {
   ${LIGHT}
@@ -95,13 +92,8 @@ html.gr-mode-dark body:has(.gr-host) { background: #101010; }
   display: block; box-sizing: border-box; color: var(--ink); background: var(--gr-section-bg, var(--page)); font-family: var(--font-main, inherit); line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
-html.gr-kit-font .gr-root { --display:'Blaka Ink', serif; --sans:'IBM Plex Sans Arabic', system-ui, sans-serif; font-family: var(--sans); }
 .gr-root.gr-light { ${LIGHT} }
-.gr-root.gr-dark, html.gr-mode-dark .gr-root.gr-auto { ${DARK} }
-@media (prefers-color-scheme: dark) {
-  html:not(.gr-mode-light) body:has(.gr-host) { background: #101010; }
-  html:not(.gr-mode-light) .gr-root.gr-auto { ${DARK} }
-}
+.gr-root.gr-dark { ${DARK} }
 .gr-root *, .gr-root *::before, .gr-root *::after { box-sizing: border-box; }
 .gr-root img { max-width: 100%; display: block; }
 .gr-root :where(a) { color: inherit; text-decoration: none; }

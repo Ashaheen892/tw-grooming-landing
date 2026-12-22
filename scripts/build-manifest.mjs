@@ -1,4 +1,4 @@
-import { L, px, text, area, plain, color, image, url, collection, buyHint, headerFields, footerFields, statsFields, brandsFields, partnersFields, contactFields, reelsFields, offerFields, writeBundle } from "./kit.mjs";
+import { L, px, text, area, plain, color, image, url, collection, buyHint, statsFields, brandsFields, partnersFields, contactFields, reelsFields, offerFields, writeBundle } from "./kit.mjs";
 
 const IMG = {
   hero: px(3998414, 900),
@@ -12,23 +12,6 @@ const IMG = {
 };
 
 const components = [
-  {
-    title: "رأس عمود الحلاق",
-    icon: "sicon-store",
-    name: "pole-bar",
-    props: { "min-height": "90px" },
-    fields: headerFields({
-      thumbDesc: "المقاس المقترح 136×104 بكسل. تظهر بحجم ٣٤×٢٦ بكسل.",
-      bars: [
-        ["أدوات حلاقة ومنتجات لحية للرجال", "Shaving tools and beard care for men", "image", "", IMG.thumb, "right"],
-        ["اشتراك شفرات يصل لبابك", "Blade subscription to your door", "icon", "sicon-refresh", "", "still"],
-        ["شحن مجاني فوق ١٥٠ ر.س", "Free shipping over SAR 150", "icon", "sicon-shipping-fast", "", "right"],
-      ],
-      brand: ["موس", "Mous"], mark: ["عناية الرجل منذ ١٩٧٠", "men's grooming since 1970"],
-      links: [[["اللحية", "Beards"], "#beards"], [["الروتين", "Routine"], "#routine"], [["الشفرات", "Blades"], "#blades"], [["المتجر", "Shop"], "#shop"]],
-      fontDesc: "الافتراضي خط المتجر من سلة. فعّله فقط إذا أردت خط بلاكا للعناوين وآي بي إم بلكس للنص.",
-    }),
-  },
   {
     title: "واجهة المرآة",
     icon: "sicon-image",
@@ -247,30 +230,12 @@ const components = [
     props: { "min-height": "320px" },
     fields: offerFields({ kicker: ["~ عرض الصالون ~", "~ The shop's offer ~"], title: ["خصم على أول طقم", "Off your first kit"], text: ["استخدم الكود ونرسل معك مشط خشب هدية.", "Use the code and get a free wooden comb."], percent: ["١٥٪", "15%"], code: "BARBER15", note: ["على الطلبات فوق ١٢٠ ر.س.", "On orders over SAR 120."], button: ["تسوّق الطقم", "Shop the kit"], image: IMG.chair }),
   },
-  {
-    title: "فوتر المربعات",
-    icon: "sicon-store",
-    name: "check-footer",
-    props: { "min-height": "300px" },
-    fields: footerFields({
-      announce: ["اشتراك شفرات يصل لبابك — شحن مجاني فوق ١٥٠ ر.س", "Blade subscription to your door — free shipping over SAR 150"],
-      brand: ["موس", "Mous"], mark: ["منذ ١٩٧٠", "Est. 1970"],
-      about: ["متجر سعودي لأدوات الحلاقة والعناية باللحية.", "A Saudi store for shaving tools and beard care."],
-      payBg: "#ffffff", payInk: "#141414", payAccent: "#b22222",
-      col1Title: ["المتجر", "SHOP"],
-      col1: [[["المنتجات", "Products"], "#shop"], [["الروتين", "Routine"], "#routine"], [["الاشتراك", "Subscription"], "#blades"]],
-      col2: [[["اللحية", "Beards"], "#beards"], [["الأسئلة", "Questions"], "#faq"], [["تواصل معنا", "Contact"], "#contact"]],
-      copyright: ["© ٢٠٢٦ موس. جميع الحقوق محفوظة.", "© 2026 Mous. All rights reserved."],
-      waMessage: ["مرحباً، عندي سؤال عن منتج", "Hello, I have a question about a product"],
-      waBg: "#b22222", waInk: "#ffffff", topBg: "#141414", topInk: "#e7c766",
-    }),
-  },
 ];
 
-const tail = ["groom-stats", "groom-brands", "groom-partners", "groom-call", "groom-offer", "check-footer"];
+const tail = ["groom-stats", "groom-brands", "groom-partners", "groom-call", "groom-offer"];
 const templates = [
-  { name: "mous", is_default: true, primary_color: "#b22222", order: ["pole-bar", "barber-hero", "beard-styles", "routine-builder", "blade-plan", "fade-compare", "groom-shelf", "chair-talk", "groom-reels", "groom-faq", ...tail] },
-  { name: "salon", is_default: false, primary_color: "#1f3a6e", order: ["pole-bar", "barber-hero", "groom-shelf", "blade-plan", "chair-talk", "groom-reels", "groom-faq", ...tail] },
+  { name: "mous", is_default: true, primary_color: "#b22222", order: ["barber-hero", "beard-styles", "routine-builder", "blade-plan", "fade-compare", "groom-shelf", "chair-talk", "groom-reels", "groom-faq", ...tail] },
+  { name: "salon", is_default: false, primary_color: "#1f3a6e", order: ["barber-hero", "groom-shelf", "blade-plan", "chair-talk", "groom-reels", "groom-faq", ...tail] },
 ];
 
 writeBundle({
