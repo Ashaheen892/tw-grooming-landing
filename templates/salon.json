@@ -2,11 +2,11 @@
   "id": "d9339d2b-26df-47ea-84d5-3df61ea92643",
   "components": [
     {
-      "title": "واجهة المرآة",
-      "icon": "sicon-image",
-      "name": "barber-hero",
+      "title": "واجهة لوحة الصالون",
+      "icon": "sicon-list",
+      "name": "shop-hero",
       "props": {
-        "min-height": "620px"
+        "min-height": "640px"
       },
       "fields": [
         {
@@ -21,8 +21,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "صالون في بيتك",
-            "en": "A barbershop at home"
+            "ar": "لوحة الصالون",
+            "en": "The shop board"
           }
         },
         {
@@ -37,8 +37,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "حلاقة",
-            "en": "A shave"
+            "ar": "عدة الحلاق",
+            "en": "The barber's kit"
           }
         },
         {
@@ -53,8 +53,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "على أصولها",
-            "en": "done properly"
+            "ar": "على رفّك",
+            "en": "on your shelf"
           }
         },
         {
@@ -69,30 +69,110 @@
           "minLength": 0,
           "maxLength": 800,
           "value": {
-            "ar": "شفرات حادة، رغوة كثيفة وزيوت لحية من مكونات طبيعية، كل ما يحتاجه الحلاق في درج واحد.",
-            "en": "Sharp blades, rich lather and natural beard oils, everything a barber needs in one drawer."
+            "ar": "نفس الأدوات التي يستخدمها الصالون، مقسّمة على خطوات واضحة. اختر ما ينقصك أو خذ الطقم كاملاً.",
+            "en": "The same tools the barbershop uses, split into clear steps. Pick what you are missing or take the whole kit."
           }
         },
         {
-          "id": "list",
+          "id": "menu",
           "type": "collection",
           "format": "collection",
           "required": false,
           "minLength": 0,
-          "maxLength": 5,
-          "item_label": "عنصر",
+          "maxLength": 6,
+          "item_label": "سطر",
           "fields": [
             {
-              "id": "list.label",
+              "id": "menu.name",
               "type": "string",
               "format": "text",
-              "label": "النص",
+              "label": "المنتج",
               "icon": "sicon-format-text-alt",
               "multilanguage": true,
               "required": false,
               "description": null,
               "minLength": 0,
-              "maxLength": 20,
+              "maxLength": 40,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "menu.price",
+              "type": "string",
+              "format": "text",
+              "label": "السعر (رقم)",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": false,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 180,
+              "value": ""
+            }
+          ],
+          "value": [
+            {
+              "menu.name": {
+                "ar": "ماكينة حلاقة آمنة",
+                "en": "Safety razor"
+              },
+              "menu.price": "89"
+            },
+            {
+              "menu.name": {
+                "ar": "رغوة وفرشاة",
+                "en": "Lather and brush"
+              },
+              "menu.price": "65"
+            },
+            {
+              "menu.name": {
+                "ar": "زيت لحية ٣٠ مل",
+                "en": "Beard oil, 30 ml"
+              },
+              "menu.price": "59"
+            },
+            {
+              "menu.name": {
+                "ar": "بلسم بعد الحلاقة",
+                "en": "After-shave balm"
+              },
+              "menu.price": "45"
+            }
+          ]
+        },
+        {
+          "id": "shots",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 3,
+          "item_label": "صورة",
+          "fields": [
+            {
+              "id": "shots.image",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة",
+              "icon": "sicon-image",
+              "required": false,
+              "description": "المقاس المقترح 900×1100 بكسل للأولى و700×550 للباقي.",
+              "value": ""
+            },
+            {
+              "id": "shots.alt",
+              "type": "string",
+              "format": "text",
+              "label": "وصف الصورة",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 80,
               "value": {
                 "ar": "",
                 "en": ""
@@ -101,53 +181,27 @@
           ],
           "value": [
             {
-              "list.label": {
-                "ar": "شفرات",
-                "en": "Blades"
+              "shots.image": "https://images.pexels.com/photos/9146943/pexels-photo-9146943.jpeg?auto=compress&cs=tinysrgb&w=700",
+              "shots.alt": {
+                "ar": "حلاق يعمل في الصالون",
+                "en": "A barber at work"
               }
             },
             {
-              "list.label": {
-                "ar": "رغوة",
-                "en": "Lather"
+              "shots.image": "https://images.pexels.com/photos/9456810/pexels-photo-9456810.jpeg?auto=compress&cs=tinysrgb&w=700",
+              "shots.alt": {
+                "ar": "أدوات حلاقة",
+                "en": "Shaving tools"
               }
             },
             {
-              "list.label": {
-                "ar": "زيوت",
-                "en": "Oils"
-              }
-            },
-            {
-              "list.label": {
-                "ar": "أمشاط",
-                "en": "Combs"
+              "shots.image": "https://images.pexels.com/photos/8789590/pexels-photo-8789590.jpeg?auto=compress&cs=tinysrgb&w=700",
+              "shots.alt": {
+                "ar": "فرشاة ورغوة",
+                "en": "Brush and lather"
               }
             }
           ]
-        },
-        {
-          "id": "image",
-          "type": "string",
-          "format": "image",
-          "label": "الصورة",
-          "icon": "sicon-image",
-          "required": false,
-          "description": "المقاس المقترح 900×1200 بكسل. تُقص بيضاوية.",
-          "value": "https://images.pexels.com/photos/3998414/pexels-photo-3998414.jpeg?auto=compress&cs=tinysrgb&w=900"
-        },
-        {
-          "id": "price",
-          "type": "string",
-          "format": "text",
-          "label": "السعر (رقم)",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": false,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": "149"
         },
         {
           "id": "button",
@@ -161,7 +215,7 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "تسوّق الطقم",
+            "ar": "تسوّق العدة",
             "en": "Shop the kit"
           }
         },
@@ -177,6 +231,22 @@
           "minLength": 0,
           "maxLength": 500,
           "value": ""
+        },
+        {
+          "id": "note",
+          "type": "string",
+          "format": "text",
+          "label": "سطر بجانب الزر",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 60,
+          "value": {
+            "ar": "توصيل خلال ٤٨ ساعة",
+            "en": "Delivery within 48 hours"
+          }
         },
         {
           "id": "bg_color",
@@ -231,7 +301,199 @@
           ]
         }
       ],
-      "key": "bb44539a-fa2b-4e99-a54a-f9db750a9aea",
+      "key": "e736e49a-7f88-407a-870e-72924127710a",
+      "image": ""
+    },
+    {
+      "title": "لوحة الأرقام (إحصائيات)",
+      "icon": "sicon-star",
+      "name": "groom-stats",
+      "props": {
+        "min-height": "300px"
+      },
+      "fields": [
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "بالأرقام",
+            "en": "In numbers"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "من الصالون",
+            "en": "From the shop"
+          }
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 6,
+          "item_label": "رقم",
+          "fields": [
+            {
+              "id": "items.value",
+              "type": "string",
+              "format": "text",
+              "label": "الرقم",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 20,
+              "value": {
+                "ar": "١٠٠٠",
+                "en": "1,000"
+              }
+            },
+            {
+              "id": "items.label",
+              "type": "string",
+              "format": "text",
+              "label": "الوصف",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 60,
+              "value": {
+                "ar": "عميل",
+                "en": "customers"
+              }
+            }
+          ],
+          "value": [
+            {
+              "items.value": {
+                "ar": "٢٧٠٠٠",
+                "en": "27,000"
+              },
+              "items.label": {
+                "ar": "حلاقة ناعمة",
+                "en": "smooth shaves"
+              }
+            },
+            {
+              "items.value": {
+                "ar": "٥٤",
+                "en": "54"
+              },
+              "items.label": {
+                "ar": "منتجاً",
+                "en": "products"
+              }
+            },
+            {
+              "items.value": {
+                "ar": "٨",
+                "en": "8"
+              },
+              "items.label": {
+                "ar": "حلاقات لكل شفرة",
+                "en": "shaves per blade"
+              }
+            },
+            {
+              "items.value": {
+                "ar": "٤٠",
+                "en": "40"
+              },
+              "items.label": {
+                "ar": "٪ توفير بالاشتراك",
+                "en": "% saved with subscription"
+              }
+            }
+          ]
+        },
+        {
+          "id": "count_up",
+          "type": "boolean",
+          "format": "switch",
+          "label": "عدّ الأرقام عند الظهور",
+          "icon": "sicon-toggle-off",
+          "required": false,
+          "description": "تبدأ الأرقام من الصفر وتعدّ حتى قيمتها أول مرة يظهر القسم.",
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ]
+        }
+      ],
+      "key": "1787534d-7ee5-492e-906d-47d5f4da3afb",
       "image": ""
     },
     {
@@ -516,11 +778,11 @@
       "image": ""
     },
     {
-      "title": "اشتراك الشفرات",
-      "icon": "sicon-calculator",
-      "name": "blade-plan",
+      "title": "قبل وبعد",
+      "icon": "sicon-image",
+      "name": "fade-compare",
       "props": {
-        "min-height": "440px"
+        "min-height": "520px"
       },
       "fields": [
         {
@@ -535,8 +797,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "الاشتراك",
-            "en": "Subscription"
+            "ar": "النتيجة",
+            "en": "The result"
           }
         },
         {
@@ -551,8 +813,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "شفرات حادة دائماً بسعر أقل",
-            "en": "Always-sharp blades for less"
+            "ar": "اسحب لترى الفرق",
+            "en": "Drag to see the difference"
           }
         },
         {
@@ -572,49 +834,20 @@
           }
         },
         {
-          "id": "cartridge_price",
+          "id": "before",
           "type": "string",
-          "format": "text",
-          "label": "سعر الشفرة عندنا",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": false,
+          "format": "image",
+          "label": "صورة قبل",
+          "icon": "sicon-image",
           "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": "12"
+          "description": "المقاس المقترح 1200×750 بكسل.",
+          "value": "https://images.pexels.com/photos/9992820/pexels-photo-9992820.jpeg?auto=compress&cs=tinysrgb&w=700"
         },
         {
-          "id": "store_price",
+          "id": "before_label",
           "type": "string",
           "format": "text",
-          "label": "سعر الشفرة في السوق",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": false,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": "22"
-        },
-        {
-          "id": "shaves_per_blade",
-          "type": "string",
-          "format": "text",
-          "label": "حلاقات لكل شفرة",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": false,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": "8"
-        },
-        {
-          "id": "note",
-          "type": "string",
-          "format": "text",
-          "label": "ملاحظة",
+          "label": "عنوان قبل",
           "icon": "sicon-format-text-alt",
           "multilanguage": true,
           "required": false,
@@ -622,15 +855,25 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "ألغِ أو أجّل الاشتراك متى شئت.",
-            "en": "Pause or cancel any time."
+            "ar": "قبل",
+            "en": "Before"
           }
         },
         {
-          "id": "button",
+          "id": "after",
+          "type": "string",
+          "format": "image",
+          "label": "صورة بعد",
+          "icon": "sicon-image",
+          "required": false,
+          "description": "المقاس المقترح 1200×750 بكسل. نفس الزاوية.",
+          "value": "https://images.pexels.com/photos/7518760/pexels-photo-7518760.jpeg?auto=compress&cs=tinysrgb&w=700"
+        },
+        {
+          "id": "after_label",
           "type": "string",
           "format": "text",
-          "label": "نص الزر",
+          "label": "عنوان بعد",
           "icon": "sicon-format-text-alt",
           "multilanguage": true,
           "required": false,
@@ -638,22 +881,9 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "اشترك الآن",
-            "en": "Subscribe now"
+            "ar": "بعد",
+            "en": "After"
           }
-        },
-        {
-          "id": "url",
-          "type": "string",
-          "format": "text",
-          "label": "رابط الزر",
-          "icon": "sicon-link",
-          "multilanguage": false,
-          "required": false,
-          "description": "في صفحة منتج يفتح الشراء السريع. في صفحة العروض يتبع رابط زر الصفحة، أو هذا الرابط إن وضعته.",
-          "minLength": 0,
-          "maxLength": 500,
-          "value": ""
         },
         {
           "id": "bg_color",
@@ -708,222 +938,7 @@
           ]
         }
       ],
-      "key": "e8c5fc2f-5efc-4e5e-acdb-aba387d2e6b3",
-      "image": ""
-    },
-    {
-      "title": "كلام الكرسي",
-      "icon": "sicon-chat",
-      "name": "chair-talk",
-      "props": {
-        "min-height": "420px"
-      },
-      "fields": [
-        {
-          "id": "kicker",
-          "type": "string",
-          "format": "text",
-          "label": "السطر العلوي",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": {
-            "ar": "آراء",
-            "en": "Reviews"
-          }
-        },
-        {
-          "id": "title",
-          "type": "string",
-          "format": "text",
-          "label": "العنوان",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": {
-            "ar": "ما يقال على الكرسي",
-            "en": "Said in the chair"
-          }
-        },
-        {
-          "id": "text",
-          "type": "string",
-          "format": "textarea",
-          "label": "النص",
-          "icon": "sicon-paragraph",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 800,
-          "value": {
-            "ar": "",
-            "en": ""
-          }
-        },
-        {
-          "id": "items",
-          "type": "collection",
-          "format": "collection",
-          "required": true,
-          "minLength": 1,
-          "maxLength": 9,
-          "item_label": "رأي",
-          "fields": [
-            {
-              "id": "items.text",
-              "type": "string",
-              "format": "textarea",
-              "label": "الرأي",
-              "icon": "sicon-paragraph",
-              "multilanguage": true,
-              "required": false,
-              "description": null,
-              "minLength": 0,
-              "maxLength": 800,
-              "value": {
-                "ar": "",
-                "en": ""
-              }
-            },
-            {
-              "id": "items.name",
-              "type": "string",
-              "format": "text",
-              "label": "الاسم",
-              "icon": "sicon-format-text-alt",
-              "multilanguage": true,
-              "required": false,
-              "description": null,
-              "minLength": 0,
-              "maxLength": 30,
-              "value": {
-                "ar": "",
-                "en": ""
-              }
-            },
-            {
-              "id": "items.product",
-              "type": "string",
-              "format": "text",
-              "label": "المنتج",
-              "icon": "sicon-format-text-alt",
-              "multilanguage": true,
-              "required": false,
-              "description": null,
-              "minLength": 0,
-              "maxLength": 30,
-              "value": {
-                "ar": "",
-                "en": ""
-              }
-            }
-          ],
-          "value": [
-            {
-              "items.text": {
-                "ar": "أول مرة أحلق بدون احمرار بعد الحلاقة.",
-                "en": "First shave with no redness afterwards."
-              },
-              "items.name": {
-                "ar": "بندر",
-                "en": "Bandar"
-              },
-              "items.product": {
-                "ar": "ماكينة أمان",
-                "en": "Safety razor"
-              }
-            },
-            {
-              "items.text": {
-                "ar": "زيت العود صار يسألني عنه كل من يسلم علي.",
-                "en": "Everyone I greet asks about the oud oil."
-              },
-              "items.name": {
-                "ar": "حمد",
-                "en": "Hamad"
-              },
-              "items.product": {
-                "ar": "زيت اللحية",
-                "en": "Beard oil"
-              }
-            },
-            {
-              "items.text": {
-                "ar": "اشتراك الشفرات وفّر علي ومريح.",
-                "en": "The blade subscription saves money and hassle."
-              },
-              "items.name": {
-                "ar": "عبدالرحمن",
-                "en": "Abdulrahman"
-              },
-              "items.product": {
-                "ar": "اشتراك",
-                "en": "Subscription"
-              }
-            }
-          ]
-        },
-        {
-          "id": "bg_color",
-          "type": "string",
-          "format": "color",
-          "inputType": "color",
-          "label": "لون الخلفية",
-          "icon": "sicon-format-fill",
-          "required": false,
-          "description": null,
-          "value": ""
-        },
-        {
-          "id": "color_scheme",
-          "type": "items",
-          "format": "dropdown-list",
-          "source": "Manual",
-          "label": "وضع الألوان",
-          "icon": "sicon-list",
-          "required": false,
-          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
-          "options": [
-            {
-              "label": "تلقائي (فاتح)",
-              "value": "auto",
-              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
-            },
-            {
-              "label": "فاتح دائماً",
-              "value": "light",
-              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
-            },
-            {
-              "label": "داكن دائماً",
-              "value": "dark",
-              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
-            }
-          ],
-          "selected": [
-            {
-              "label": "تلقائي (فاتح)",
-              "value": "auto",
-              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
-            }
-          ],
-          "value": [
-            {
-              "label": "تلقائي (فاتح)",
-              "value": "auto",
-              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
-            }
-          ]
-        }
-      ],
-      "key": "b4adb24f-d733-4b2e-8fe0-a8bc46b278d1",
+      "key": "d46ed149-a0d7-4894-9ea0-560cd5fdf131",
       "image": ""
     },
     {
@@ -1204,11 +1219,11 @@
       "image": ""
     },
     {
-      "title": "أسئلة العناية",
-      "icon": "sicon-help",
-      "name": "groom-faq",
+      "title": "روتينك اليومي",
+      "icon": "sicon-list",
+      "name": "routine-builder",
       "props": {
-        "min-height": "420px"
+        "min-height": "500px"
       },
       "fields": [
         {
@@ -1223,8 +1238,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "أسئلة",
-            "en": "Questions"
+            "ar": "الروتين",
+            "en": "Routine"
           }
         },
         {
@@ -1239,8 +1254,8 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "قبل أول حلاقة",
-            "en": "Before the first shave"
+            "ar": "خطوات الصباح والمساء",
+            "en": "Morning and evening steps"
           }
         },
         {
@@ -1266,73 +1281,170 @@
           "required": true,
           "minLength": 1,
           "maxLength": 12,
-          "item_label": "سؤال",
+          "item_label": "خطوة",
           "fields": [
             {
-              "id": "items.q",
+              "id": "items.step",
               "type": "string",
               "format": "text",
-              "label": "السؤال",
+              "label": "الخطوة",
               "icon": "sicon-format-text-alt",
               "multilanguage": true,
               "required": false,
               "description": null,
               "minLength": 0,
-              "maxLength": 160,
+              "maxLength": 30,
               "value": {
                 "ar": "",
                 "en": ""
               }
             },
             {
-              "id": "items.a",
+              "id": "items.name",
               "type": "string",
-              "format": "textarea",
-              "label": "الجواب",
-              "icon": "sicon-paragraph",
+              "format": "text",
+              "label": "المنتج",
+              "icon": "sicon-format-text-alt",
               "multilanguage": true,
               "required": false,
               "description": null,
               "minLength": 0,
-              "maxLength": 800,
+              "maxLength": 30,
               "value": {
                 "ar": "",
                 "en": ""
               }
+            },
+            {
+              "id": "items.when",
+              "type": "string",
+              "format": "text",
+              "label": "الوقت (am أو pm أو both)",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": false,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 180,
+              "value": "both"
+            },
+            {
+              "id": "items.price",
+              "type": "string",
+              "format": "text",
+              "label": "السعر",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": false,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 180,
+              "value": "0"
             }
           ],
           "value": [
             {
-              "items.q": {
-                "ar": "كم مرة أغيّر الشفرة؟",
-                "en": "How often should I change the blade?"
+              "items.step": {
+                "ar": "غسول الوجه",
+                "en": "Face wash"
               },
-              "items.a": {
-                "ar": "كل ٦ إلى ٨ حلاقات، أو حين تشعر بشدّ.",
-                "en": "Every 6 to 8 shaves, or when it starts to pull."
-              }
+              "items.name": {
+                "ar": "غسول الفحم",
+                "en": "Charcoal wash"
+              },
+              "items.when": "both",
+              "items.price": "45"
             },
             {
-              "items.q": {
-                "ar": "هل الزيوت مناسبة للبشرة الحساسة؟",
-                "en": "Are the oils fine for sensitive skin?"
+              "items.step": {
+                "ar": "رغوة الحلاقة",
+                "en": "Shave lather"
               },
-              "items.a": {
-                "ar": "نعم، بدون كحول وبزيوت نباتية.",
-                "en": "Yes, alcohol-free with plant oils."
-              }
+              "items.name": {
+                "ar": "كريم الصندل",
+                "en": "Sandalwood cream"
+              },
+              "items.when": "am",
+              "items.price": "55"
             },
             {
-              "items.q": {
-                "ar": "هل يمكن إيقاف الاشتراك؟",
-                "en": "Can I pause the subscription?"
+              "items.step": {
+                "ar": "الحلاقة",
+                "en": "The shave"
               },
-              "items.a": {
-                "ar": "نعم، من حسابك في أي وقت.",
-                "en": "Yes, from your account at any time."
-              }
+              "items.name": {
+                "ar": "ماكينة الأمان",
+                "en": "Safety razor"
+              },
+              "items.when": "am",
+              "items.price": "120"
+            },
+            {
+              "items.step": {
+                "ar": "بعد الحلاقة",
+                "en": "After-shave"
+              },
+              "items.name": {
+                "ar": "بلسم مهدّئ",
+                "en": "Soothing balm"
+              },
+              "items.when": "am",
+              "items.price": "49"
+            },
+            {
+              "items.step": {
+                "ar": "زيت اللحية",
+                "en": "Beard oil"
+              },
+              "items.name": {
+                "ar": "زيت العود",
+                "en": "Oud oil"
+              },
+              "items.when": "pm",
+              "items.price": "69"
+            },
+            {
+              "items.step": {
+                "ar": "تمشيط",
+                "en": "Comb"
+              },
+              "items.name": {
+                "ar": "مشط خشب",
+                "en": "Wooden comb"
+              },
+              "items.when": "pm",
+              "items.price": "35"
             }
           ]
+        },
+        {
+          "id": "button",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "أضف الروتين",
+            "en": "Add the routine"
+          }
+        },
+        {
+          "id": "url",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر",
+          "icon": "sicon-link",
+          "multilanguage": false,
+          "required": false,
+          "description": "في صفحة منتج يفتح الشراء السريع. في صفحة العروض يتبع رابط زر الصفحة، أو هذا الرابط إن وضعته.",
+          "minLength": 0,
+          "maxLength": 500,
+          "value": ""
         },
         {
           "id": "bg_color",
@@ -1387,15 +1499,15 @@
           ]
         }
       ],
-      "key": "215c406b-7e1f-4220-b413-ef0cce4dec9c",
+      "key": "e4fd78fd-39bd-494e-afd5-9e009b8fa156",
       "image": ""
     },
     {
-      "title": "لوحة الأرقام (إحصائيات)",
-      "icon": "sicon-star",
-      "name": "groom-stats",
+      "title": "كلام الكرسي",
+      "icon": "sicon-chat",
+      "name": "chair-talk",
       "props": {
-        "min-height": "300px"
+        "min-height": "420px"
       },
       "fields": [
         {
@@ -1410,15 +1522,15 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "بالأرقام",
-            "en": "In numbers"
+            "ar": "آراء",
+            "en": "Reviews"
           }
         },
         {
           "id": "title",
           "type": "string",
           "format": "text",
-          "label": "عنوان القسم",
+          "label": "العنوان",
           "icon": "sicon-format-text-alt",
           "multilanguage": true,
           "required": false,
@@ -1426,8 +1538,24 @@
           "minLength": 0,
           "maxLength": 180,
           "value": {
-            "ar": "من الصالون",
-            "en": "From the shop"
+            "ar": "ما يقال على الكرسي",
+            "en": "Said in the chair"
+          }
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "",
+            "en": ""
           }
         },
         {
@@ -1436,95 +1564,102 @@
           "format": "collection",
           "required": true,
           "minLength": 1,
-          "maxLength": 6,
-          "item_label": "رقم",
+          "maxLength": 9,
+          "item_label": "رأي",
           "fields": [
             {
-              "id": "items.value",
+              "id": "items.text",
               "type": "string",
-              "format": "text",
-              "label": "الرقم",
-              "icon": "sicon-format-text-alt",
+              "format": "textarea",
+              "label": "الرأي",
+              "icon": "sicon-paragraph",
               "multilanguage": true,
               "required": false,
               "description": null,
               "minLength": 0,
-              "maxLength": 20,
+              "maxLength": 800,
               "value": {
-                "ar": "١٠٠٠",
-                "en": "1,000"
+                "ar": "",
+                "en": ""
               }
             },
             {
-              "id": "items.label",
+              "id": "items.name",
               "type": "string",
               "format": "text",
-              "label": "الوصف",
+              "label": "الاسم",
               "icon": "sicon-format-text-alt",
               "multilanguage": true,
               "required": false,
               "description": null,
               "minLength": 0,
-              "maxLength": 60,
+              "maxLength": 30,
               "value": {
-                "ar": "عميل",
-                "en": "customers"
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "items.product",
+              "type": "string",
+              "format": "text",
+              "label": "المنتج",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 30,
+              "value": {
+                "ar": "",
+                "en": ""
               }
             }
           ],
           "value": [
             {
-              "items.value": {
-                "ar": "٢٧٠٠٠",
-                "en": "27,000"
+              "items.text": {
+                "ar": "أول مرة أحلق بدون احمرار بعد الحلاقة.",
+                "en": "First shave with no redness afterwards."
               },
-              "items.label": {
-                "ar": "حلاقة ناعمة",
-                "en": "smooth shaves"
+              "items.name": {
+                "ar": "بندر",
+                "en": "Bandar"
+              },
+              "items.product": {
+                "ar": "ماكينة أمان",
+                "en": "Safety razor"
               }
             },
             {
-              "items.value": {
-                "ar": "٥٤",
-                "en": "54"
+              "items.text": {
+                "ar": "زيت العود صار يسألني عنه كل من يسلم علي.",
+                "en": "Everyone I greet asks about the oud oil."
               },
-              "items.label": {
-                "ar": "منتجاً",
-                "en": "products"
+              "items.name": {
+                "ar": "حمد",
+                "en": "Hamad"
+              },
+              "items.product": {
+                "ar": "زيت اللحية",
+                "en": "Beard oil"
               }
             },
             {
-              "items.value": {
-                "ar": "٨",
-                "en": "8"
+              "items.text": {
+                "ar": "اشتراك الشفرات وفّر علي ومريح.",
+                "en": "The blade subscription saves money and hassle."
               },
-              "items.label": {
-                "ar": "حلاقات لكل شفرة",
-                "en": "shaves per blade"
-              }
-            },
-            {
-              "items.value": {
-                "ar": "٤٠",
-                "en": "40"
+              "items.name": {
+                "ar": "عبدالرحمن",
+                "en": "Abdulrahman"
               },
-              "items.label": {
-                "ar": "٪ توفير بالاشتراك",
-                "en": "% saved with subscription"
+              "items.product": {
+                "ar": "اشتراك",
+                "en": "Subscription"
               }
             }
           ]
-        },
-        {
-          "id": "count_up",
-          "type": "boolean",
-          "format": "switch",
-          "label": "عدّ الأرقام عند الظهور",
-          "icon": "sicon-toggle-off",
-          "required": false,
-          "description": "تبدأ الأرقام من الصفر وتعدّ حتى قيمتها أول مرة يظهر القسم.",
-          "value": true,
-          "selected": true
         },
         {
           "id": "bg_color",
@@ -1579,7 +1714,459 @@
           ]
         }
       ],
-      "key": "1787534d-7ee5-492e-906d-47d5f4da3afb",
+      "key": "b4adb24f-d733-4b2e-8fe0-a8bc46b278d1",
+      "image": ""
+    },
+    {
+      "title": "اشتراك الشفرات",
+      "icon": "sicon-calculator",
+      "name": "blade-plan",
+      "props": {
+        "min-height": "440px"
+      },
+      "fields": [
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "الاشتراك",
+            "en": "Subscription"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "شفرات حادة دائماً بسعر أقل",
+            "en": "Always-sharp blades for less"
+          }
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "cartridge_price",
+          "type": "string",
+          "format": "text",
+          "label": "سعر الشفرة عندنا",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": false,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": "12"
+        },
+        {
+          "id": "store_price",
+          "type": "string",
+          "format": "text",
+          "label": "سعر الشفرة في السوق",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": false,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": "22"
+        },
+        {
+          "id": "shaves_per_blade",
+          "type": "string",
+          "format": "text",
+          "label": "حلاقات لكل شفرة",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": false,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": "8"
+        },
+        {
+          "id": "note",
+          "type": "string",
+          "format": "text",
+          "label": "ملاحظة",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "ألغِ أو أجّل الاشتراك متى شئت.",
+            "en": "Pause or cancel any time."
+          }
+        },
+        {
+          "id": "button",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "اشترك الآن",
+            "en": "Subscribe now"
+          }
+        },
+        {
+          "id": "url",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر",
+          "icon": "sicon-link",
+          "multilanguage": false,
+          "required": false,
+          "description": "في صفحة منتج يفتح الشراء السريع. في صفحة العروض يتبع رابط زر الصفحة، أو هذا الرابط إن وضعته.",
+          "minLength": 0,
+          "maxLength": 500,
+          "value": ""
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ]
+        }
+      ],
+      "key": "e8c5fc2f-5efc-4e5e-acdb-aba387d2e6b3",
+      "image": ""
+    },
+    {
+      "title": "لحية تناسب وجهك",
+      "icon": "sicon-user",
+      "name": "beard-styles",
+      "props": {
+        "min-height": "520px"
+      },
+      "fields": [
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "اللحية",
+            "en": "The beard"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "اختر شكل وجهك",
+            "en": "Pick your face shape"
+          }
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "faces",
+          "type": "string",
+          "format": "textarea",
+          "label": "أشكال الوجه (سطر لكل شكل)",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "دائري\nمربع\nبيضاوي\nطويل",
+            "en": "Round\nSquare\nOval\nLong"
+          }
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 16,
+          "item_label": "ستايل",
+          "fields": [
+            {
+              "id": "items.name",
+              "type": "string",
+              "format": "text",
+              "label": "الاسم",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 24,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "items.text",
+              "type": "string",
+              "format": "textarea",
+              "label": "الوصف",
+              "icon": "sicon-paragraph",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 800,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "items.face",
+              "type": "string",
+              "format": "text",
+              "label": "رقم شكل الوجه",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": false,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 180,
+              "value": "1"
+            },
+            {
+              "id": "items.image",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة",
+              "icon": "sicon-image",
+              "required": false,
+              "description": "المقاس المقترح 700×520 بكسل.",
+              "value": ""
+            }
+          ],
+          "value": [
+            {
+              "items.name": {
+                "ar": "ذقن مدبّبة",
+                "en": "Pointed goatee"
+              },
+              "items.text": {
+                "ar": "تطيل الوجه الدائري وتعطيه زوايا.",
+                "en": "Lengthens a round face and adds angles."
+              },
+              "items.face": "1",
+              "items.image": "https://images.pexels.com/photos/9992820/pexels-photo-9992820.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+              "items.name": {
+                "ar": "لحية قصيرة مرتبة",
+                "en": "Short boxed beard"
+              },
+              "items.text": {
+                "ar": "تنعّم زوايا الفك العريض.",
+                "en": "Softens a wide jaw."
+              },
+              "items.face": "2",
+              "items.image": "https://images.pexels.com/photos/3998427/pexels-photo-3998427.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+              "items.name": {
+                "ar": "لحية كاملة",
+                "en": "Full beard"
+              },
+              "items.text": {
+                "ar": "الوجه البيضاوي يتحمل أي ستايل.",
+                "en": "An oval face suits any style."
+              },
+              "items.face": "3",
+              "items.image": "https://images.pexels.com/photos/3998414/pexels-photo-3998414.jpeg?auto=compress&cs=tinysrgb&w=900"
+            },
+            {
+              "items.name": {
+                "ar": "خفيفة الجوانب",
+                "en": "Light sides"
+              },
+              "items.text": {
+                "ar": "أبقِ الجوانب أعرض والذقن أقصر.",
+                "en": "Keep the sides fuller and the chin shorter."
+              },
+              "items.face": "4",
+              "items.image": "https://images.pexels.com/photos/9153970/pexels-photo-9153970.jpeg?auto=compress&cs=tinysrgb&w=700"
+            },
+            {
+              "items.name": {
+                "ar": "سكسوكة",
+                "en": "Chin strap"
+              },
+              "items.text": {
+                "ar": "بديل خفيف للوجه الدائري.",
+                "en": "A light option for round faces."
+              },
+              "items.face": "1",
+              "items.image": "https://images.pexels.com/photos/3998412/pexels-photo-3998412.jpeg?auto=compress&cs=tinysrgb&w=700"
+            }
+          ]
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ]
+        }
+      ],
+      "key": "13c7d540-0a79-46d8-91f5-804a2c44526a",
       "image": ""
     },
     {
@@ -1804,6 +2391,431 @@
         }
       ],
       "key": "4b890915-1d52-47df-aeea-9de6708bf113",
+      "image": ""
+    },
+    {
+      "title": "الملصق العتيق (نافذة الخصم)",
+      "icon": "sicon-star",
+      "name": "groom-offer",
+      "props": {
+        "min-height": "320px"
+      },
+      "fields": [
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "~ عرض الصالون ~",
+            "en": "~ The shop's offer ~"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "خصم على أول طقم",
+            "en": "Off your first kit"
+          }
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "استخدم الكود ونرسل معك مشط خشب هدية.",
+            "en": "Use the code and get a free wooden comb."
+          }
+        },
+        {
+          "id": "percent",
+          "type": "string",
+          "format": "text",
+          "label": "الخصم بخط كبير",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 12,
+          "value": {
+            "ar": "١٥٪",
+            "en": "15%"
+          }
+        },
+        {
+          "id": "code",
+          "type": "string",
+          "format": "text",
+          "label": "كود الخصم",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": false,
+          "required": false,
+          "description": "يظهر مع زر نسخ. اتركه فارغاً لإخفائه.",
+          "minLength": 0,
+          "maxLength": 180,
+          "value": "BARBER15"
+        },
+        {
+          "id": "ends",
+          "type": "string",
+          "format": "text",
+          "label": "ينتهي في (اختياري)",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": false,
+          "required": false,
+          "description": "بالصيغة 2026-12-31 23:59 . اتركه فارغاً لإخفاء العداد.",
+          "minLength": 0,
+          "maxLength": 180,
+          "value": ""
+        },
+        {
+          "id": "note",
+          "type": "string",
+          "format": "text",
+          "label": "سطر الشروط",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 120,
+          "value": {
+            "ar": "على الطلبات فوق ١٢٠ ر.س.",
+            "en": "On orders over SAR 120."
+          }
+        },
+        {
+          "id": "image",
+          "type": "string",
+          "format": "image",
+          "label": "صورة (اختيارية)",
+          "icon": "sicon-image",
+          "required": false,
+          "description": "المقاس المقترح 800×800 بكسل.",
+          "value": "https://images.pexels.com/photos/18702143/pexels-photo-18702143.jpeg?auto=compress&cs=tinysrgb&w=700"
+        },
+        {
+          "id": "button",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "تسوّق الطقم",
+            "en": "Shop the kit"
+          }
+        },
+        {
+          "id": "url",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر",
+          "icon": "sicon-link",
+          "multilanguage": false,
+          "required": false,
+          "description": "في صفحة منتج يفتح الشراء السريع. في صفحة العروض يتبع رابط زر الصفحة، أو هذا الرابط إن وضعته.",
+          "minLength": 0,
+          "maxLength": 500,
+          "value": ""
+        },
+        {
+          "id": "of-popup",
+          "type": "static",
+          "format": "line"
+        },
+        {
+          "id": "popup",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهارها كنافذة منبثقة أيضاً",
+          "icon": "sicon-toggle-off",
+          "required": false,
+          "description": "تظهر مرة واحدة لكل زيارة بعد عدد الثواني أدناه، ويستطيع الزائر إغلاقها. لا تظهر داخل محرر سلة.",
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "delay",
+          "type": "string",
+          "format": "text",
+          "label": "بعد كم ثانية تظهر النافذة",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": false,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": "8"
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ]
+        }
+      ],
+      "key": "f7c4f30e-18c9-43f7-b0e0-2dda57993e0a",
+      "image": ""
+    },
+    {
+      "title": "أسئلة العناية",
+      "icon": "sicon-help",
+      "name": "groom-faq",
+      "props": {
+        "min-height": "420px"
+      },
+      "fields": [
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "أسئلة",
+            "en": "Questions"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "قبل أول حلاقة",
+            "en": "Before the first shave"
+          }
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 800,
+          "value": {
+            "ar": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 12,
+          "item_label": "سؤال",
+          "fields": [
+            {
+              "id": "items.q",
+              "type": "string",
+              "format": "text",
+              "label": "السؤال",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 160,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "id": "items.a",
+              "type": "string",
+              "format": "textarea",
+              "label": "الجواب",
+              "icon": "sicon-paragraph",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 800,
+              "value": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ],
+          "value": [
+            {
+              "items.q": {
+                "ar": "كم مرة أغيّر الشفرة؟",
+                "en": "How often should I change the blade?"
+              },
+              "items.a": {
+                "ar": "كل ٦ إلى ٨ حلاقات، أو حين تشعر بشدّ.",
+                "en": "Every 6 to 8 shaves, or when it starts to pull."
+              }
+            },
+            {
+              "items.q": {
+                "ar": "هل الزيوت مناسبة للبشرة الحساسة؟",
+                "en": "Are the oils fine for sensitive skin?"
+              },
+              "items.a": {
+                "ar": "نعم، بدون كحول وبزيوت نباتية.",
+                "en": "Yes, alcohol-free with plant oils."
+              }
+            },
+            {
+              "items.q": {
+                "ar": "هل يمكن إيقاف الاشتراك؟",
+                "en": "Can I pause the subscription?"
+              },
+              "items.a": {
+                "ar": "نعم، من حسابك في أي وقت.",
+                "en": "Yes, from your account at any time."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+            }
+          ]
+        }
+      ],
+      "key": "215c406b-7e1f-4220-b413-ef0cce4dec9c",
       "image": ""
     },
     {
@@ -2295,244 +3307,6 @@
         }
       ],
       "key": "cc1a4a4b-8c4b-48b2-9237-0166e3e32cd0",
-      "image": ""
-    },
-    {
-      "title": "الملصق العتيق (نافذة الخصم)",
-      "icon": "sicon-star",
-      "name": "groom-offer",
-      "props": {
-        "min-height": "320px"
-      },
-      "fields": [
-        {
-          "id": "kicker",
-          "type": "string",
-          "format": "text",
-          "label": "السطر العلوي",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": {
-            "ar": "~ عرض الصالون ~",
-            "en": "~ The shop's offer ~"
-          }
-        },
-        {
-          "id": "title",
-          "type": "string",
-          "format": "text",
-          "label": "العنوان",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": {
-            "ar": "خصم على أول طقم",
-            "en": "Off your first kit"
-          }
-        },
-        {
-          "id": "text",
-          "type": "string",
-          "format": "textarea",
-          "label": "النص",
-          "icon": "sicon-paragraph",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 800,
-          "value": {
-            "ar": "استخدم الكود ونرسل معك مشط خشب هدية.",
-            "en": "Use the code and get a free wooden comb."
-          }
-        },
-        {
-          "id": "percent",
-          "type": "string",
-          "format": "text",
-          "label": "الخصم بخط كبير",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 12,
-          "value": {
-            "ar": "١٥٪",
-            "en": "15%"
-          }
-        },
-        {
-          "id": "code",
-          "type": "string",
-          "format": "text",
-          "label": "كود الخصم",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": false,
-          "required": false,
-          "description": "يظهر مع زر نسخ. اتركه فارغاً لإخفائه.",
-          "minLength": 0,
-          "maxLength": 180,
-          "value": "BARBER15"
-        },
-        {
-          "id": "ends",
-          "type": "string",
-          "format": "text",
-          "label": "ينتهي في (اختياري)",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": false,
-          "required": false,
-          "description": "بالصيغة 2026-12-31 23:59 . اتركه فارغاً لإخفاء العداد.",
-          "minLength": 0,
-          "maxLength": 180,
-          "value": ""
-        },
-        {
-          "id": "note",
-          "type": "string",
-          "format": "text",
-          "label": "سطر الشروط",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 120,
-          "value": {
-            "ar": "على الطلبات فوق ١٢٠ ر.س.",
-            "en": "On orders over SAR 120."
-          }
-        },
-        {
-          "id": "image",
-          "type": "string",
-          "format": "image",
-          "label": "صورة (اختيارية)",
-          "icon": "sicon-image",
-          "required": false,
-          "description": "المقاس المقترح 800×800 بكسل.",
-          "value": "https://images.pexels.com/photos/18702143/pexels-photo-18702143.jpeg?auto=compress&cs=tinysrgb&w=700"
-        },
-        {
-          "id": "button",
-          "type": "string",
-          "format": "text",
-          "label": "نص الزر",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": true,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": {
-            "ar": "تسوّق الطقم",
-            "en": "Shop the kit"
-          }
-        },
-        {
-          "id": "url",
-          "type": "string",
-          "format": "text",
-          "label": "رابط الزر",
-          "icon": "sicon-link",
-          "multilanguage": false,
-          "required": false,
-          "description": "في صفحة منتج يفتح الشراء السريع. في صفحة العروض يتبع رابط زر الصفحة، أو هذا الرابط إن وضعته.",
-          "minLength": 0,
-          "maxLength": 500,
-          "value": ""
-        },
-        {
-          "id": "of-popup",
-          "type": "static",
-          "format": "line"
-        },
-        {
-          "id": "popup",
-          "type": "boolean",
-          "format": "switch",
-          "label": "إظهارها كنافذة منبثقة أيضاً",
-          "icon": "sicon-toggle-off",
-          "required": false,
-          "description": "تظهر مرة واحدة لكل زيارة بعد عدد الثواني أدناه، ويستطيع الزائر إغلاقها. لا تظهر داخل محرر سلة.",
-          "value": true,
-          "selected": true
-        },
-        {
-          "id": "delay",
-          "type": "string",
-          "format": "text",
-          "label": "بعد كم ثانية تظهر النافذة",
-          "icon": "sicon-format-text-alt",
-          "multilanguage": false,
-          "required": false,
-          "description": null,
-          "minLength": 0,
-          "maxLength": 180,
-          "value": "8"
-        },
-        {
-          "id": "bg_color",
-          "type": "string",
-          "format": "color",
-          "inputType": "color",
-          "label": "لون الخلفية",
-          "icon": "sicon-format-fill",
-          "required": false,
-          "description": null,
-          "value": ""
-        },
-        {
-          "id": "color_scheme",
-          "type": "items",
-          "format": "dropdown-list",
-          "source": "Manual",
-          "label": "وضع الألوان",
-          "icon": "sicon-list",
-          "required": false,
-          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
-          "options": [
-            {
-              "label": "تلقائي (فاتح)",
-              "value": "auto",
-              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
-            },
-            {
-              "label": "فاتح دائماً",
-              "value": "light",
-              "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
-            },
-            {
-              "label": "داكن دائماً",
-              "value": "dark",
-              "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
-            }
-          ],
-          "selected": [
-            {
-              "label": "تلقائي (فاتح)",
-              "value": "auto",
-              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
-            }
-          ],
-          "value": [
-            {
-              "label": "تلقائي (فاتح)",
-              "value": "auto",
-              "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
-            }
-          ]
-        }
-      ],
-      "key": "f7c4f30e-18c9-43f7-b0e0-2dda57993e0a",
       "image": ""
     }
   ]

@@ -2,7 +2,7 @@ import { html, LitElement, nothing } from "lit";
 import { property } from "lit/decorators.js";
 import { getConfig, localizedString, linkHref } from "../../utils/config.js";
 import { schemeOf } from "../../utils/landing.js";
-import { sectionStyle } from "../../utils/styles.js";
+import { lazyMode, sectionStyle } from "../../utils/styles.js";
 import { heading, rows, emptyCopy } from "../../utils/ui.js";
 import { mount } from "../../utils/section.js";
 
@@ -36,7 +36,7 @@ export default class GroomBrands extends LitElement {
     const items = rows<Record<string, any>>(cfg, "items")
       .map((row) => ({ name: localizedString(row.name), note: localizedString(row.note), logo: String(row.logo || "").trim(), url: linkHref(row.url) }))
       .filter((row) => row.name || row.logo);
-    const inner = (row: (typeof items)[number]) => html`${row.logo ? html`<img src=${row.logo} alt=${row.name} loading="lazy" />` : html`<span>${row.name}</span>`}${row.note ? html`<small>${row.note}</small>` : nothing}`;
+    const inner = (row: (typeof items)[number]) => html`${row.logo ? html`<img src=${row.logo} alt=${row.name} loading=${lazyMode()} />` : html`<span>${row.name}</span>`}${row.note ? html`<small>${row.note}</small>` : nothing}`;
     return html`<section id="brands" class=${`gr-root gr-sec ${schemeOf(cfg)}`} style=${sectionStyle(cfg)}>
       <div class="gr-wrap">
         ${heading(cfg)}

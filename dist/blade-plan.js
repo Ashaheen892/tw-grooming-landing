@@ -63,6 +63,14 @@ function landingProductId() {
   return id ? String(id) : null;
 }
 __name(landingProductId, "landingProductId");
+function money(amount) {
+  var _a;
+  const api = window.Salla, raw = api != null && api.money ? String(api.money(amount)) : String(amount);
+  if (!/[<&]/.test(raw)) return raw;
+  const riyal = /sicon-sar/.test(raw), label = raw.replace(/<[^>]*>/g, " ").replace(/&#?\w+;/g, " ").replace(/\s+/g, " ").trim();
+  return riyal ? `${label} ${(_a = document.documentElement.lang) != null && _a.startsWith("en") ? "SAR" : "ر.س"}` : label;
+}
+__name(money, "money");
 function mainButton() {
   const settings = landingSettings();
   return { text: String(settings.main_btn_text || ""), url: String(settings.main_btn_url || "") };
@@ -114,8 +122,17 @@ function markEditing() {
   }
 }
 __name(markEditing, "markEditing");
+function markOnPrimary() {
+  const root = document.documentElement, css2 = getComputedStyle(root);
+  if (css2.getPropertyValue("--color-primary-reverse").trim() || !css2.getPropertyValue("--color-primary").trim()) return;
+  const probe = document.createElement("i");
+  probe.style.cssText = "display:none;color:var(--color-primary)", root.appendChild(probe);
+  const [r, g, b] = (getComputedStyle(probe).color.match(/[\d.]+/g) || ["0", "0", "0"]).map(Number);
+  probe.remove(), root.style.setProperty("--gr-on-primary", (r * 299 + g * 587 + b * 114) / 1e3 > 150 ? "#1a1a1a" : "#ffffff");
+}
+__name(markOnPrimary, "markOnPrimary");
 function injectStyles(id, css2) {
-  markEditing();
+  markEditing(), markOnPrimary();
   let style = document.getElementById(id);
   style || (style = document.createElement("style"), style.id = id, document.head.appendChild(style)), style.textContent !== css2 && (style.textContent = css2);
 }
@@ -174,14 +191,14 @@ body:has(.gr-host) { background: #f3efe8; }
 .gr-head { max-width: 680px; margin: 0 auto clamp(28px, 4vw, 52px); text-align: center; }
 .gr-head.is-start { margin-inline: 0; text-align: start; }
 .gr-lead { color: var(--muted); margin-top: 10px; }
-.gr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 3rem; padding: 12px 28px; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .3s, color .3s, border-color .3s, transform .3s; border: 1px solid var(--color-primary, var(--accent)); background: var(--color-primary, var(--accent)); color: var(--color-primary-reverse, #fff); }
-.gr-root a.gr-btn, .gr-root button.gr-btn { color: var(--color-primary-reverse, #fff); }
+.gr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 3rem; padding: 12px 28px; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .3s, color .3s, border-color .3s, transform .3s; border: 1px solid var(--color-primary, var(--accent)); background: var(--color-primary, var(--accent)); color: var(--color-primary-reverse, var(--gr-on-primary, #fff)); }
+.gr-root a.gr-btn, .gr-root button.gr-btn { color: var(--color-primary-reverse, var(--gr-on-primary, #fff)); }
 .gr-root a.gr-btn.ghost, .gr-root button.gr-btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .gr-root a.gr-btn.ghost:hover, .gr-root button.gr-btn.ghost:hover { border-color: var(--ink); }
 .gr-root a.gr-btn.light, .gr-root button.gr-btn.light { background: #fff; border-color: #fff; color: #1a1a1a; }
 .gr-btn:focus-visible, .gr-root a:focus-visible, .gr-root button:focus-visible, .gr-root input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.gr-rev { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
-.gr-rev.in { opacity: 1; transform: none; }
+.gr-rev { transform: translateY(14px); transition: transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
+.gr-rev.in { transform: none; }
 .gr-empty { padding: 1.2rem; border: 1px dashed var(--line); color: var(--muted); text-align: center; }
 .gr-ph { display: block; width: 100%; height: 100%; min-height: 120px; background: linear-gradient(135deg, var(--soft), var(--soft-2)); }
 .gr-hint { font-size: .72rem; color: var(--muted); }
@@ -216,14 +233,13 @@ function heading(cfg, extra = "") {
 }
 __name(heading, "heading");
 function priceText(amount) {
-  const sar = `${localDigits(Math.round(amount).toLocaleString("en-US"))} ${t({ ar: "ر.س", en: "SAR" })}`, api = window.Salla;
-  if (api != null && api.money)
+  const api = window.Salla;
+  if (api != null && api.money && document.documentElement.dataset.lpEditing === "0")
     try {
-      const formatted = String(api.money(amount)).trim();
-      if (/(?:ر\.?\s?س|\bSAR\b|\bSR\b)/.test(formatted) && !/(?:ج\.?\s?م|EGP|USD|\$|AED|د\.?\s?إ)/.test(formatted)) return formatted;
+      return money(amount);
     } catch {
     }
-  return sar;
+  return `${localDigits(Math.round(amount).toLocaleString("en-US"))} ${t({ ar: "ر.س", en: "SAR" })}`;
 }
 __name(priceText, "priceText");
 function mount(host, id, css2) {

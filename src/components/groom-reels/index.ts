@@ -2,7 +2,7 @@ import { html, LitElement, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import { getConfig, localizedString, t } from "../../utils/config.js";
 import { schemeOf, renderCta } from "../../utils/landing.js";
-import { sectionStyle } from "../../utils/styles.js";
+import { lazyMode, sectionStyle } from "../../utils/styles.js";
 import { heading, rows, localDigits, emptyCopy } from "../../utils/ui.js";
 import { watchReels } from "../../utils/reels.js";
 import { clipUrl, isFileClip, frameSrc } from "../../utils/video.js";
@@ -58,7 +58,7 @@ export default class GroomReels extends LitElement {
       ? html`<video data-reel=${index} src=${clip.video} poster=${clip.poster || nothing} muted loop playsinline preload="metadata" aria-label=${clip.name}></video>`
       : frame
         ? html`<iframe src=${frameSrc(clip.video)} title=${clip.name} allow="autoplay; encrypted-media; picture-in-picture"></iframe>`
-        : clip.poster ? html`<img src=${clip.poster} alt=${clip.name} loading="lazy" />` : html`<span class="gr-ph"></span>`}
+        : clip.poster ? html`<img src=${clip.poster} alt=${clip.name} loading=${lazyMode()} />` : html`<span class="gr-ph"></span>`}
       ${frame ? nothing : html`<button type="button" class="gr-rl-tap" aria-label=${file ? (this.active === index ? t({ ar: "كتم الصوت", en: "Mute" }) : t({ ar: "تشغيل بالصوت", en: "Play with sound" })) : t({ ar: "تشغيل الفيديو", en: "Play video" })} @click=${() => this.tap(index, clip.video)}></button>`}
       ${clip.video && !frame ? html`<span class="gr-rl-snd" aria-hidden="true">${file && this.active === index ? t({ ar: "بالصوت", en: "Sound on" }) : t({ ar: "▶ اضغط للصوت", en: "▶ Tap for sound" })}</span>` : nothing}`;
   }

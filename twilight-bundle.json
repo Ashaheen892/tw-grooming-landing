@@ -4,8 +4,8 @@
         "en": "Saji Men's grooming"
     },
     "description": {
-        "ar": "صفحتا هبوط لمتاجر العناية بالرجل. موس تعرض اللحية حسب شكل الوجه وروتين الصباح والمساء واشتراك الشفرات وقبل وبعد ورف المنتجات، وصالون تختصر الطريق إلى المنتجات والاشتراك والآراء.",
-        "en": "Two landing pages for men's grooming stores. Mous shows beard styles by face shape, a morning and evening routine, a blade subscription, before and after, and the product shelf. Salon goes straight to products, the subscription and reviews."
+        "ar": "صفحتا هبوط لمتاجر العناية بالرجل. موس تعرض اللحية حسب شكل الوجه وروتين الصباح والمساء واشتراك الشفرات وقبل وبعد ورف المنتجات، وصالون تبدأ بلوحة الأدوات وأسعارها ثم الأرقام ورف المنتجات والآراء.",
+        "en": "Two landing pages for men's grooming stores. Mous shows beard styles by face shape, a morning and evening routine, a blade subscription, before and after, and the product shelf. Salon opens with a priced tool board, then numbers, the product shelf and reviews."
     },
     "author": {
         "name": "Saji",
@@ -3256,6 +3256,309 @@
             ],
             "key": "f7c4f30e-18c9-43f7-b0e0-2dda57993e0a",
             "image": ""
+        },
+        {
+            "title": "واجهة لوحة الصالون",
+            "icon": "sicon-list",
+            "name": "shop-hero",
+            "props": {
+                "min-height": "640px"
+            },
+            "fields": [
+                {
+                    "id": "kicker",
+                    "type": "string",
+                    "format": "text",
+                    "label": "السطر العلوي",
+                    "icon": "sicon-format-text-alt",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 180,
+                    "value": {
+                        "ar": "لوحة الصالون",
+                        "en": "The shop board"
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "string",
+                    "format": "text",
+                    "label": "العنوان",
+                    "icon": "sicon-format-text-alt",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 180,
+                    "value": {
+                        "ar": "عدة الحلاق",
+                        "en": "The barber's kit"
+                    }
+                },
+                {
+                    "id": "title_accent",
+                    "type": "string",
+                    "format": "text",
+                    "label": "الكلمة الملونة",
+                    "icon": "sicon-format-text-alt",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 180,
+                    "value": {
+                        "ar": "على رفّك",
+                        "en": "on your shelf"
+                    }
+                },
+                {
+                    "id": "text",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": "النص",
+                    "icon": "sicon-paragraph",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 800,
+                    "value": {
+                        "ar": "نفس الأدوات التي يستخدمها الصالون، مقسّمة على خطوات واضحة. اختر ما ينقصك أو خذ الطقم كاملاً.",
+                        "en": "The same tools the barbershop uses, split into clear steps. Pick what you are missing or take the whole kit."
+                    }
+                },
+                {
+                    "id": "menu",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 6,
+                    "item_label": "سطر",
+                    "fields": [
+                        {
+                            "id": "menu.name",
+                            "type": "string",
+                            "format": "text",
+                            "label": "المنتج",
+                            "icon": "sicon-format-text-alt",
+                            "multilanguage": true,
+                            "required": false,
+                            "description": null,
+                            "minLength": 0,
+                            "maxLength": 40,
+                            "value": {
+                                "ar": "",
+                                "en": ""
+                            }
+                        },
+                        {
+                            "id": "menu.price",
+                            "type": "string",
+                            "format": "text",
+                            "label": "السعر (رقم)",
+                            "icon": "sicon-format-text-alt",
+                            "multilanguage": false,
+                            "required": false,
+                            "description": null,
+                            "minLength": 0,
+                            "maxLength": 180,
+                            "value": ""
+                        }
+                    ],
+                    "value": [
+                        {
+                            "menu.name": {
+                                "ar": "ماكينة حلاقة آمنة",
+                                "en": "Safety razor"
+                            },
+                            "menu.price": "89"
+                        },
+                        {
+                            "menu.name": {
+                                "ar": "رغوة وفرشاة",
+                                "en": "Lather and brush"
+                            },
+                            "menu.price": "65"
+                        },
+                        {
+                            "menu.name": {
+                                "ar": "زيت لحية ٣٠ مل",
+                                "en": "Beard oil, 30 ml"
+                            },
+                            "menu.price": "59"
+                        },
+                        {
+                            "menu.name": {
+                                "ar": "بلسم بعد الحلاقة",
+                                "en": "After-shave balm"
+                            },
+                            "menu.price": "45"
+                        }
+                    ]
+                },
+                {
+                    "id": "shots",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 3,
+                    "item_label": "صورة",
+                    "fields": [
+                        {
+                            "id": "shots.image",
+                            "type": "string",
+                            "format": "image",
+                            "label": "الصورة",
+                            "icon": "sicon-image",
+                            "required": false,
+                            "description": "المقاس المقترح 900×1100 بكسل للأولى و700×550 للباقي.",
+                            "value": ""
+                        },
+                        {
+                            "id": "shots.alt",
+                            "type": "string",
+                            "format": "text",
+                            "label": "وصف الصورة",
+                            "icon": "sicon-format-text-alt",
+                            "multilanguage": true,
+                            "required": false,
+                            "description": null,
+                            "minLength": 0,
+                            "maxLength": 80,
+                            "value": {
+                                "ar": "",
+                                "en": ""
+                            }
+                        }
+                    ],
+                    "value": [
+                        {
+                            "shots.image": "https://images.pexels.com/photos/9146943/pexels-photo-9146943.jpeg?auto=compress&cs=tinysrgb&w=700",
+                            "shots.alt": {
+                                "ar": "حلاق يعمل في الصالون",
+                                "en": "A barber at work"
+                            }
+                        },
+                        {
+                            "shots.image": "https://images.pexels.com/photos/9456810/pexels-photo-9456810.jpeg?auto=compress&cs=tinysrgb&w=700",
+                            "shots.alt": {
+                                "ar": "أدوات حلاقة",
+                                "en": "Shaving tools"
+                            }
+                        },
+                        {
+                            "shots.image": "https://images.pexels.com/photos/8789590/pexels-photo-8789590.jpeg?auto=compress&cs=tinysrgb&w=700",
+                            "shots.alt": {
+                                "ar": "فرشاة ورغوة",
+                                "en": "Brush and lather"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "button",
+                    "type": "string",
+                    "format": "text",
+                    "label": "نص الزر",
+                    "icon": "sicon-format-text-alt",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 180,
+                    "value": {
+                        "ar": "تسوّق العدة",
+                        "en": "Shop the kit"
+                    }
+                },
+                {
+                    "id": "url",
+                    "type": "string",
+                    "format": "text",
+                    "label": "رابط الزر",
+                    "icon": "sicon-link",
+                    "multilanguage": false,
+                    "required": false,
+                    "description": "في صفحة منتج يفتح الشراء السريع. في صفحة العروض يتبع رابط زر الصفحة، أو هذا الرابط إن وضعته.",
+                    "minLength": 0,
+                    "maxLength": 500,
+                    "value": ""
+                },
+                {
+                    "id": "note",
+                    "type": "string",
+                    "format": "text",
+                    "label": "سطر بجانب الزر",
+                    "icon": "sicon-format-text-alt",
+                    "multilanguage": true,
+                    "required": false,
+                    "description": null,
+                    "minLength": 0,
+                    "maxLength": 60,
+                    "value": {
+                        "ar": "توصيل خلال ٤٨ ساعة",
+                        "en": "Delivery within 48 hours"
+                    }
+                },
+                {
+                    "id": "bg_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الخلفية",
+                    "icon": "sicon-format-fill",
+                    "required": false,
+                    "description": null,
+                    "value": ""
+                },
+                {
+                    "id": "color_scheme",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "source": "Manual",
+                    "label": "وضع الألوان",
+                    "icon": "sicon-list",
+                    "required": false,
+                    "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+                    "options": [
+                        {
+                            "label": "تلقائي (فاتح)",
+                            "value": "auto",
+                            "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+                        },
+                        {
+                            "label": "فاتح دائماً",
+                            "value": "light",
+                            "key": "cb6f2a4d-039d-4756-9788-702d47a12994"
+                        },
+                        {
+                            "label": "داكن دائماً",
+                            "value": "dark",
+                            "key": "5da99b6b-c0bd-467b-b093-37aa559d2b10"
+                        }
+                    ],
+                    "selected": [
+                        {
+                            "label": "تلقائي (فاتح)",
+                            "value": "auto",
+                            "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+                        }
+                    ],
+                    "value": [
+                        {
+                            "label": "تلقائي (فاتح)",
+                            "value": "auto",
+                            "key": "9d800af9-046b-4baf-986f-9e63b79970a7"
+                        }
+                    ]
+                }
+            ],
+            "key": "e736e49a-7f88-407a-870e-72924127710a",
+            "image": ""
         }
     ],
     "templates": [
@@ -3264,18 +3567,18 @@
             "path": "templates.mous",
             "category_id": 665151403,
             "primary_color": "#b22222",
-            "thumbnail": null,
-            "public_preview_url": "https://salla.design/preview/s/d4626ua70p2p/mous",
-            "is_default": true
+            "thumbnail": "templates-thumbs/51fdb92f-3c98-4300-bcb6-8f65ae59f8eb.jpg",
+            "is_default": true,
+            "public_preview_url": "https://salla.design/preview/s/d4626ua70p2p/mous"
         },
         {
             "id": "d9339d2b-26df-47ea-84d5-3df61ea92643",
             "path": "templates.salon",
             "category_id": 665151403,
             "primary_color": "#1f3a6e",
-            "thumbnail": null,
-            "public_preview_url": "https://salla.design/preview/s/d4626ua70p2p/salon",
-            "is_default": false
+            "thumbnail": "templates-thumbs/d9339d2b-26df-47ea-84d5-3df61ea92643.jpg",
+            "is_default": false,
+            "public_preview_url": "https://salla.design/preview/s/d4626ua70p2p/salon"
         }
     ]
 }

@@ -1,4 +1,4 @@
-import { L, px, text, area, plain, color, image, url, collection, buyHint, statsFields, brandsFields, partnersFields, contactFields, reelsFields, offerFields, writeBundle } from "./kit.mjs";
+import { L, px, text, area, plain, color, image, url, collection, buyHint, statsFields, brandsFields, partnersFields, contactFields, reelsFields, offerFields, scheme, writeBundle } from "./kit.mjs";
 
 const IMG = {
   hero: px(3998414, 900),
@@ -230,19 +230,45 @@ const components = [
     props: { "min-height": "320px" },
     fields: offerFields({ kicker: ["~ عرض الصالون ~", "~ The shop's offer ~"], title: ["خصم على أول طقم", "Off your first kit"], text: ["استخدم الكود ونرسل معك مشط خشب هدية.", "Use the code and get a free wooden comb."], percent: ["١٥٪", "15%"], code: "BARBER15", note: ["على الطلبات فوق ١٢٠ ر.س.", "On orders over SAR 120."], button: ["تسوّق الطقم", "Shop the kit"], image: IMG.chair }),
   },
+  {
+    title: "واجهة لوحة الصالون",
+    icon: "sicon-list",
+    name: "shop-hero",
+    props: { "min-height": "640px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("لوحة الصالون", "The shop board")),
+      text("title", "العنوان", L("عدة الحلاق", "The barber's kit")),
+      text("title_accent", "الكلمة الملونة", L("على رفّك", "on your shelf")),
+      area("text", "النص", L("نفس الأدوات التي يستخدمها الصالون، مقسّمة على خطوات واضحة. اختر ما ينقصك أو خذ الطقم كاملاً.", "The same tools the barbershop uses, split into clear steps. Pick what you are missing or take the whole kit.")),
+      collection("menu", "سطر", [text("name", "المنتج", L("", ""), { max: 40 }), plain("price", "السعر (رقم)", "")], [
+        { name: L("ماكينة حلاقة آمنة", "Safety razor"), price: "89" },
+        { name: L("رغوة وفرشاة", "Lather and brush"), price: "65" },
+        { name: L("زيت لحية ٣٠ مل", "Beard oil, 30 ml"), price: "59" },
+        { name: L("بلسم بعد الحلاقة", "After-shave balm"), price: "45" },
+      ], 0, 6),
+      collection("shots", "صورة", [image("image", "الصورة", "المقاس المقترح 900×1100 بكسل للأولى و700×550 للباقي."), text("alt", "وصف الصورة", L("", ""), { max: 80 })], [
+        { image: IMG.salon, alt: L("حلاق يعمل في الصالون", "A barber at work") }, { image: IMG.straight, alt: L("أدوات حلاقة", "Shaving tools") }, { image: IMG.brush, alt: L("فرشاة ورغوة", "Brush and lather") },
+      ], 1, 3),
+      text("button", "نص الزر", L("تسوّق العدة", "Shop the kit")),
+      url("url", "رابط الزر", "", buyHint),
+      text("note", "سطر بجانب الزر", L("توصيل خلال ٤٨ ساعة", "Delivery within 48 hours"), { max: 60 }),
+      color("bg_color", "لون الخلفية"),
+      scheme(),
+    ],
+  },
 ];
 
 const tail = ["groom-stats", "groom-brands", "groom-partners", "groom-call", "groom-offer"];
 const templates = [
   { name: "mous", is_default: true, primary_color: "#b22222", order: ["barber-hero", "beard-styles", "routine-builder", "blade-plan", "fade-compare", "groom-shelf", "chair-talk", "groom-reels", "groom-faq", ...tail] },
-  { name: "salon", is_default: false, primary_color: "#1f3a6e", order: ["barber-hero", "groom-shelf", "blade-plan", "chair-talk", "groom-reels", "groom-faq", ...tail] },
+  { name: "salon", is_default: false, primary_color: "#1f3a6e", order: ["shop-hero", "groom-stats", "groom-shelf", "fade-compare", "groom-reels", "routine-builder", "chair-talk", "blade-plan", "beard-styles", "groom-brands", "groom-offer", "groom-faq", "groom-partners", "groom-call"] },
 ];
 
 writeBundle({
   slug: "tw-grooming-landing",
   name: { ar: "مجموعة العناية بالرجل", en: "Saji Men's grooming" },
   description: {
-    ar: "صفحتا هبوط لمتاجر العناية بالرجل. موس تعرض اللحية حسب شكل الوجه وروتين الصباح والمساء واشتراك الشفرات وقبل وبعد ورف المنتجات، وصالون تختصر الطريق إلى المنتجات والاشتراك والآراء.",
-    en: "Two landing pages for men's grooming stores. Mous shows beard styles by face shape, a morning and evening routine, a blade subscription, before and after, and the product shelf. Salon goes straight to products, the subscription and reviews.",
+    ar: "صفحتا هبوط لمتاجر العناية بالرجل. موس تعرض اللحية حسب شكل الوجه وروتين الصباح والمساء واشتراك الشفرات وقبل وبعد ورف المنتجات، وصالون تبدأ بلوحة الأدوات وأسعارها ثم الأرقام ورف المنتجات والآراء.",
+    en: "Two landing pages for men's grooming stores. Mous shows beard styles by face shape, a morning and evening routine, a blade subscription, before and after, and the product shelf. Salon opens with a priced tool board, then numbers, the product shelf and reviews.",
   },
 }, components, templates);
